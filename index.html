@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="stylesheet" href="style.css">
+    <title>Document</title>
+</head>
+<body>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Epunda+Slab:ital,wght@0,300..900;1,300..900&family=Marck+Script&family=Roboto+Mono:ital,wght@0,100..700;1,100..700&family=Roboto+Slab:wght@100..900&display=swap');
+        h1, h2{
+            color: rgb(33, 186, 33);
+            font-family: "Epunda Slab", serif;
+        }
+        body{
+            text-align: center;
+            background-color: #aef0c4;
+        }
+        img{
+            width: 100%;
+            border-radius: 5px 5px 0 0;
+        }
+        .bin{
+            display: inline-block;
+            width: 18%;
+            background-color: white;
+            text-align: center;
+            height: 650px;
+            border: 1px solid black;
+            border-radius: 5px;
+            margin: 5px;
+            box-sizing: border-box;
+            vertical-align: top;
+        }
+        .button{
+            background-color: #aef0c4;
+            text-decoration: none;
+            color: #524f4e;
+            border-radius: 45px;
+            display: inline-block;
+            width: 40%;
+            font-size: 14px;
+        }
+        .screenshot{
+            width: 500px;
+            display: block;
+            margin-left: 0;
+            margin-right: 20px;
+            height: 400px;
+            width: 800px;
+        }
+        p{
+            text-align: left;
+            display: flex;
+            align-items: center;
+            font-size: 100px;
+        }
+        .buttons{
+            display: inline-block;
+            padding: 6px 15px;
+            margin: 0 5px;
+            background-color: #aef0c4; /* цвет как у нижних кнопок */
+            color: #333;
+            font-weight: bold;
+            text-decoration: none;
+            border-radius: 20px;
+            border: 2px solid #8bd9a5;
+            transition: 0.2s;
+        }
+        h4{
+            color: rgb(33, 186, 33);
+        }
+    </style>
+    <div class="buttons">
+        <a href="#main-menu">Паркур</a>
+        <a href="#screenshots">Скриншоты игры</a>
+        <a href="#questions">Помощь</a>
+    </div>
+    <h1 id="main-menu">Паркур</h1>
+    <div class="bin">
+        <img src="discord.png">
+        <h3>Discord</h3>
+        <a href="https://discord.gg/rNaTgdCn" class="button">Join</a>
+    </div>
+    
+    <div class="bin">
+        <img src="viber.jpg">
+        <h3>Viber</h3>
+        <a href="https://invite.viber.com/?g2=AQAJcgFhFUJPKVQarq3ZZuxCwf0vPHVW9KDrfbkVf86nF2gD%2FzQE4ZB4NLXvb%2B7E" class="button">Join</a>
+    </div>
+
+    <div class=bin>
+        <img src="roblox.png">
+        <h3>Roblox</h3>
+        <a href="https://www.roblox.com/games/78406973183298/unnamed" class="button">Join</a>
+    </div>
+
+    <h2 id="screenshots">Скриншоты игры</h2>
+    
+    <div class="card">
+        <p>Это скриншот №1 которые мы вам показали. Есть игра уже в роблоксе, можете зайти сейчас и посмотреть полную версию игры. Поиграй! 😀</p>
+        <img src="screenshot1.png" class="screenshot">
+    </div>
+    
+    <h2 id="questions">Есть вопросы? Заходи к нам в дискорд сервер или спроси у чат-бота! ⬇</h2>
+
+    <h4>Можешь задать ему вопросы по типу: привет, как играть, игра не грузится, пока</h4>
+
+    <div id="chat-container">
+        <div id="chat-box"></div>
+        <input type="text" id="chat-input" placeholder="Напиши сообщение...">
+        <button onclick="sendMessage()">Отправить</button>
+    </div>
+
+    <style>
+        #chat-container {
+            width: 400px;
+            margin: 20px auto;
+            background: #fff;
+            border: 2px solid #333;
+            border-radius: 10px;
+            padding: 10px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.2);
+        }
+        #chat-box {
+            height: 300px;
+            overflow-y: auto;
+            border: 1px solid #ccc;
+            padding: 10px;
+            margin-bottom: 10px;
+            background: #f9f9f9;
+            text-align: left;
+        }
+        #chat-box div {
+            margin: 5px 0;
+            padding: 6px 8px;
+            border-radius: 6px;
+        }
+        .user {
+            background: #d1ffd1;
+            text-align: right;
+        }
+        .bot {
+            background: #e1e1ff;
+            text-align: left;
+        }
+        #chat-input {
+            width: 70%;
+            padding: 5px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+        button {
+            padding: 6px 12px;
+            border: none;
+            background: #21ba21;
+            color: white;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        button:hover {
+            background: #1a921a;
+        }
+    </style>
+
+    <script>
+        function sendMessage() {
+            let input = document.getElementById("chat-input");
+            let message = input.value.trim();
+            if(message !== "") {
+                addMessage("👤 " + message, "user");
+                botReply(message);
+                input.value = "";
+            }
+        }
+
+        function addMessage(text, type) {
+            let chatBox = document.getElementById("chat-box");
+            let newMessage = document.createElement("div");
+            newMessage.textContent = text;
+            newMessage.classList.add(type);
+            chatBox.appendChild(newMessage);
+            chatBox.scrollTop = chatBox.scrollHeight; // автопрокрутка
+        }
+
+        function botReply(message) {
+            let reply = "🤖 Я пока не знаю, что ответить.";
+            let lower = message.toLowerCase();
+
+            // FAQ-база
+            if(lower.includes("привет")) {
+                reply = "Привет! Чем могу помочь?";
+            } else if(lower.includes("игра не загружается")) {
+                reply = "Попробуй перезапустить игру или проверить интернет. Если не помогает – напиши нам в Discord!";
+            } else if(lower.includes("как играть")) {
+                reply = "Зайди в Roblox по ссылке выше и нажми ▶ Играть.";
+            } else if(lower.includes("пока")) {
+                reply = "Пока-пока! 👋";
+            }
+
+            addMessage(reply, "bot");
+        }
+
+        // Отправка по Enter
+        document.getElementById("chat-input").addEventListener("keypress", function(e) {
+            if(e.key === "Enter") {
+                sendMessage();
+            }
+        });
+    </script>
+
+
+</body>
+</html>
